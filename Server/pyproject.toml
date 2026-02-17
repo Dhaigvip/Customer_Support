@@ -15,10 +15,11 @@ dependencies = [
 	"langchain-text-splitters>=1.1.0",
 	"fastapi",
 	"uvicorn[standard]",
-	"langchain-community>=0.4.1",	
+	"langchain-community>=0.4.1",
 	"ipython>=9.10.0",
 	"wikipedia>=1.4.0",
-	"unicorn"
+	"unicorn",
+	"websockets>=16.0",
 ]
 
 [dependency-groups]

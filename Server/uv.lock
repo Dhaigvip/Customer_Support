@@ -1257,6 +1257,7 @@ dependencies = [
     { name = "python-dotenv" },
     { name = "unicorn" },
     { name = "uvicorn", extra = ["standard"] },
+    { name = "websockets" },
     { name = "wikipedia" },
 ]
 
@@ -1281,6 +1282,7 @@ requires-dist = [
     { name = "python-dotenv" },
     { name = "unicorn" },
     { name = "uvicorn", extras = ["standard"] },
+    { name = "websockets", specifier = ">=16.0" },
     { name = "wikipedia", specifier = ">=1.4.0" },
 ]
 
