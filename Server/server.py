@@ -1,4 +1,5 @@
 import os
+from dotenv import load_dotenv
 from uuid import uuid4
 from typing import Optional, Dict, Any
 
@@ -14,6 +15,8 @@ from streaming import serialize_event, serialize_interrupt
 # --------------------------------------------------
 # FastAPI setup
 # --------------------------------------------------
+
+load_dotenv()
 
 app = FastAPI(title="Case Worker Agent")
 
@@ -164,6 +167,12 @@ async def ws_support(ws: WebSocket):
 
     except WebSocketDisconnect:
         print("Client disconnected")
+    except Exception as e:
+        # Send a friendly error and close the socket
+        try:
+            await ws.send_json(make_event("error", {"message": str(e)}))
+        finally:
+            await ws.close()
 
 
 # --------------------------------------------------

@@ -10,6 +10,10 @@ class AgentState(TypedDict):
     query: str
     intent: Optional[str]
     urgency: Optional[str]
+    
+    kb_docs: List[dict]
+    case_memories: List[dict]
+    context: Optional[str]
 
     draft_answer: Optional[str]
     final_answer: Optional[str]
